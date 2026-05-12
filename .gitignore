@@ -73,3 +73,8 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+Infinite Runner/[Ll]ibrary/
+Infinite Runner/[Tt]emp/
+Infinite Runner/[Ll]ogs/
+Infinite Runner/[Oo]bj/
+Infinite Runner/[Bb]uild/
