@@ -29,6 +29,8 @@ public class PlayerController : MonoBehaviour
 
     public void Move(InputAction.CallbackContext ctx)
     {
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
+        return;
         Vector2 v = ctx.ReadValue<Vector2>();
         if (v.x > 0.5f && _prevMove.x <= 0.5f) ChangeLane(+1);
         else if (v.x < -0.5f && _prevMove.x >= -0.5f) ChangeLane(-1);
@@ -42,16 +44,19 @@ public class PlayerController : MonoBehaviour
         _laneIndex = Mathf.Clamp(_laneIndex + delta, -half, half);
     }
 
-    void Update()
-    {
-        _yVel += gravity * Time.deltaTime;
-        _y += _yVel * Time.deltaTime;
-        if (_y < 0f) { _y = 0f; _yVel = 0f; }
+   void Update()
+{
+    if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
+        return;
 
-        Vector3 pos = transform.position;
-        pos.x = Mathf.MoveTowards(pos.x, _laneIndex * laneOffset, laneSwitchSpeed * Time.deltaTime);
-        pos.y = _y;
-        pos.z = 0f;
-        transform.position = pos;
-    }
+    _yVel += gravity * Time.deltaTime;
+    _y += _yVel * Time.deltaTime;
+    if (_y < 0f) { _y = 0f; _yVel = 0f; }
+
+    Vector3 pos = transform.position;
+    pos.x = Mathf.MoveTowards(pos.x, _laneIndex * laneOffset, laneSwitchSpeed * Time.deltaTime);
+    pos.y = _y;
+    pos.z = 0f;
+    transform.position = pos;
+}
 }
