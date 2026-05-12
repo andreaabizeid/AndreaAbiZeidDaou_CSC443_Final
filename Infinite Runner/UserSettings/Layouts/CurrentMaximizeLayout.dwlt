@@ -24,7 +24,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 91
+  controlID: 395
   draggingID: 0
 --- !u!114 &2
 MonoBehaviour:
@@ -153,7 +153,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 49
+  controlID: 396
   draggingID: 0
 --- !u!114 &4
 MonoBehaviour:
@@ -179,7 +179,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 39
+  controlID: 304
   draggingID: 0
 --- !u!114 &5
 MonoBehaviour:
@@ -252,8 +252,11 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -51750
-      - m_Data: -50494
+      - m_Data: -54518
+      - m_Data: -54512
+      - m_Data: -52314
+      - m_Data: -51998
+      - m_Data: -50466
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -298,8 +301,8 @@ MonoBehaviour:
     y: 0
     width: 959.3334
     height: 509.33334
-  m_MinSize: {x: 200, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 202, y: 226}
+  m_MaxSize: {x: 4002, y: 4026}
   m_ActualView: {fileID: 2}
   m_Panes:
   - {fileID: 8}
@@ -845,9 +848,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 1.73735, y: 0.98, z: -3.1003702}
+    m_Target: {x: 0.3770495, y: 0.49785614, z: -1.0028925}
     speed: 2
-    m_Value: {x: 1.73735, y: 0.98, z: -3.1003702}
+    m_Value: {x: 0.3770495, y: 0.49785614, z: -1.0028925}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -893,13 +896,13 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: -0.21898702, y: -0.0172871, z: 0.0038775124, w: -0.97557366}
+    m_Target: {x: -0.19772202, y: -0.085863814, z: 0.017386297, w: -0.9763467}
     speed: 2
-    m_Value: {x: -0.21898703, y: -0.017287102, z: 0.0038775126, w: -0.9755737}
+    m_Value: {x: -0.19771987, y: -0.08586288, z: 0.017386109, w: -0.97633606}
   m_Size:
-    m_Target: 9.385693
+    m_Target: 7.2912073
     speed: 2
-    m_Value: 9.385693
+    m_Value: 7.2912073
   m_Ortho:
     m_Target: 0
     speed: 2
@@ -952,8 +955,8 @@ MonoBehaviour:
     y: 509.33334
     width: 1272
     height: 303.99997
-  m_MinSize: {x: 230, y: 250}
-  m_MaxSize: {x: 10000, y: 10000}
+  m_MinSize: {x: 231, y: 276}
+  m_MaxSize: {x: 10001, y: 10026}
   m_ActualView: {fileID: 10}
   m_Panes:
   - {fileID: 10}
@@ -1009,7 +1012,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Scenes
+    - Assets/Scripts
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1019,22 +1022,22 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 64
   m_LastFolders:
-  - Assets/Scenes
+  - Assets/Scripts
   m_LastFoldersGridSize: -1
   m_LastProjectPath: C:\Users\andre\OneDrive\Desktop\Uni\Spring 2026\CSC 443\Final
-    Project\Infinite Runner
+    Project\AndreaAbiZeidDaou_CSC443_Final\Infinite Runner
   m_LockTracker:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 1
   m_FolderTreeState:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs:
-    - m_Data: 63402
+    - m_Data: 63396
     m_LastClickedID:
-      m_Data: 63402
+      m_Data: 63396
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 63388
+    - m_Data: 63380
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1066,7 +1069,10 @@ MonoBehaviour:
     m_SelectedIDs: []
     m_LastClickedID:
       m_Data: 0
-    m_ExpandedIDs: []
+    m_ExpandedIDs:
+    - m_Data: 0
+    - m_Data: 63380
+    - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1094,9 +1100,9 @@ MonoBehaviour:
       m_ResourceFile: 
   m_ListAreaState:
     m_SelectedInstanceIDs:
-    - m_Data: 63428
-    m_LastClickedInstanceID: 63428
-    m_HadKeyboardFocusLastEvent: 1
+    - m_Data: 63486
+    m_LastClickedInstanceID: 63486
+    m_HadKeyboardFocusLastEvent: 0
     m_ExpandedInstanceIDs: []
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -1184,8 +1190,8 @@ MonoBehaviour:
     y: 0
     width: 434.66663
     height: 813.3333
-  m_MinSize: {x: 275, y: 50}
-  m_MaxSize: {x: 4000, y: 4000}
+  m_MinSize: {x: 276, y: 76}
+  m_MaxSize: {x: 4001, y: 4026}
   m_ActualView: {fileID: 13}
   m_Panes:
   - {fileID: 13}
@@ -1235,7 +1241,7 @@ MonoBehaviour:
     m_CachedPref: 160
     m_ControlHash: -371814159
     m_PrefName: Preview_InspectorPreview
-  m_LastInspectedObjectInstanceID: 63428
+  m_LastInspectedObjectInstanceID: 63486
   m_LastVerticalScrollValue: 0
   m_GlobalObjectId: 
   m_InspectorMode: 0
