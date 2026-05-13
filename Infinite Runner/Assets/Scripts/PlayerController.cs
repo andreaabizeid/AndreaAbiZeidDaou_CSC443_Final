@@ -13,7 +13,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float gravity = -25f;
 
     [Header("UI")]
-   [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private GameObject gameOverPanel;
 
     private int _laneIndex;
     private float _y;
@@ -36,8 +36,10 @@ public class PlayerController : MonoBehaviour
 
         Vector2 v = ctx.ReadValue<Vector2>();
 
-        if (v.x > 0.5f && _prevMove.x <= 0.5f) ChangeLane(+1);
-        else if (v.x < -0.5f && _prevMove.x >= -0.5f) ChangeLane(-1);
+        if (v.x > 0.5f && _prevMove.x <= 0.5f)
+            ChangeLane(+1);
+        else if (v.x < -0.5f && _prevMove.x >= -0.5f)
+            ChangeLane(-1);
 
         if (v.y > 0.5f && _prevMove.y <= 0.5f && _y <= 0f)
             _yVel = jumpVelocity;
@@ -69,19 +71,22 @@ public class PlayerController : MonoBehaviour
         pos.x = Mathf.MoveTowards(pos.x, _laneIndex * laneOffset, laneSwitchSpeed * Time.deltaTime);
         pos.y = _y;
         pos.z = 0f;
+
         transform.position = pos;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-         Debug.Log("Hit: " + other.name);
+        Debug.Log("Hit: " + other.name);
 
         if (other.CompareTag("Obstacle"))
         {
             GameManager.Instance.IsGameOver = true;
 
             if (gameOverPanel != null)
-                gameOverPanel.SetActive(true);;
+                gameOverPanel.SetActive(true);
+
+            GameManager.Instance.ShowHighScore();
         }
     }
 }

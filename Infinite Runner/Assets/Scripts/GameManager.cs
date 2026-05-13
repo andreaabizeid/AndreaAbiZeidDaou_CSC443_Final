@@ -7,13 +7,15 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [SerializeField] private GameConfig config;
+    [SerializeField] private TextMeshProUGUI scoreText;
+    [SerializeField] private TextMeshProUGUI highScoreText;
 
     public float ScrollSpeed { get; private set; }
     public float Distance { get; private set; }
 
     public bool IsGameOver = false;
-    [SerializeField] private TextMeshProUGUI scoreText;
-    
+
+    private int highScore;
 
     void Awake()
     {
@@ -21,6 +23,8 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
         ScrollSpeed = config.startSpeed;
+
+        highScore = PlayerPrefs.GetInt("HighScore", 0);
     }
 
     void Update()
@@ -30,7 +34,20 @@ public class GameManager : MonoBehaviour
 
         ScrollSpeed = Mathf.Min(ScrollSpeed + config.speedIncreaseRate * Time.deltaTime, config.maxSpeed);
         Distance += ScrollSpeed * Time.deltaTime;
-        scoreText.text = "Score: " + Mathf.FloorToInt(Distance / 10f);
+
+        int currentScore = Mathf.FloorToInt(Distance / 10f);
+        scoreText.text = "Score: " + currentScore;
+
+        if (currentScore > highScore)
+        {
+            highScore = currentScore;
+            PlayerPrefs.SetInt("HighScore", highScore);
+        }
+    }
+
+    public void ShowHighScore()
+    {
+        highScoreText.text = "High Score: " + highScore;
     }
 
     public void RestartGame()
