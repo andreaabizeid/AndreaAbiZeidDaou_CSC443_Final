@@ -18,11 +18,12 @@ public class LevelGenerator : MonoBehaviour
     private readonly List<Chunk> _candidateBuffer = new();
 
     private float _spawnZ;
-    private LaneMask _currentExit = LaneMask.All; // first chunk has no upstream constraint
+    private LaneMask _currentExit = LaneMask.All;
 
     void Awake()
     {
         _prefabTemplates = new Chunk[chunkPrefabs.Length];
+
         for (int i = 0; i < chunkPrefabs.Length; i++)
         {
             Chunk template = chunkPrefabs[i].GetComponent<Chunk>();
@@ -33,24 +34,29 @@ public class LevelGenerator : MonoBehaviour
 
     void Start()
     {
-        while (_spawnZ < spawnAhead) SpawnNextChunk();
+        while (_spawnZ < spawnAhead)
+            SpawnNextChunk();
     }
 
     void Update()
     {
-        // Treadmill: slide every active chunk backward by speed * dt.
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
+            return;
+
         float scroll = GameManager.Instance.ScrollSpeed * Time.deltaTime;
+
         for (int i = 0; i < _activeChunks.Count; i++)
             _activeChunks[i].transform.position += Vector3.back * scroll;
+
         _spawnZ -= scroll;
 
-        // Spawn ahead until we've filled the visible distance.
-        while (_spawnZ < spawnAhead) SpawnNextChunk();
+        while (_spawnZ < spawnAhead)
+            SpawnNextChunk();
 
-        // Recycle anything that has fallen far behind the camera.
         for (int i = _activeChunks.Count - 1; i >= 0; i--)
         {
             Chunk c = _activeChunks[i];
+
             if (c.transform.position.z + c.Length * 0.5f < -recycleBehind)
                 Recycle(i);
         }
@@ -59,6 +65,7 @@ public class LevelGenerator : MonoBehaviour
     private void SpawnNextChunk()
     {
         Chunk prefab = PickNextChunk(_currentExit);
+
         if (prefab == null)
         {
             Debug.LogError("LevelGenerator: no chunk in the prefab list connects to the current exit state. " +
@@ -67,6 +74,7 @@ public class LevelGenerator : MonoBehaviour
         }
 
         Chunk chunk = _pools[prefab].Get(transform);
+
         chunk.transform.SetPositionAndRotation(
             new Vector3(0f, 0f, _spawnZ + chunk.Length * 0.5f),
             Quaternion.identity);
@@ -77,23 +85,28 @@ public class LevelGenerator : MonoBehaviour
         _currentExit = chunk.Exit;
     }
 
-    // Socket matching: keep prefabs whose Entry shares at least one open lane with requiredOpen.
     private Chunk PickNextChunk(LaneMask requiredOpen)
     {
         _candidateBuffer.Clear();
+
         for (int i = 0; i < _prefabTemplates.Length; i++)
         {
             Chunk t = _prefabTemplates[i];
+
             if (requiredOpen.ConnectsTo(t.Entry))
                 _candidateBuffer.Add(t);
         }
-        if (_candidateBuffer.Count == 0) return null;
+
+        if (_candidateBuffer.Count == 0)
+            return null;
+
         return _candidateBuffer[Random.Range(0, _candidateBuffer.Count)];
     }
 
     private void Recycle(int index)
     {
         Chunk chunk = _activeChunks[index];
+
         _pools[_instanceToPrefab[chunk]].Return(chunk);
         _instanceToPrefab.Remove(chunk);
         _activeChunks.RemoveAt(index);

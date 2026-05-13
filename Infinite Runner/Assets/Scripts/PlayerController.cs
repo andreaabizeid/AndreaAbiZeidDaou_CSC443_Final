@@ -12,6 +12,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpVelocity = 8f;
     [SerializeField] private float gravity = -25f;
 
+    [Header("UI")]
+   [SerializeField] private GameObject gameOverPanel;
+
     private int _laneIndex;
     private float _y;
     private float _yVel;
@@ -19,7 +22,6 @@ public class PlayerController : MonoBehaviour
 
     void Awake()
     {
-        // We drive position directly, so any rigidbody on this object must be kinematic.
         if (TryGetComponent(out Rigidbody rb))
         {
             rb.isKinematic = true;
@@ -30,11 +32,16 @@ public class PlayerController : MonoBehaviour
     public void Move(InputAction.CallbackContext ctx)
     {
         if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
-        return;
+            return;
+
         Vector2 v = ctx.ReadValue<Vector2>();
+
         if (v.x > 0.5f && _prevMove.x <= 0.5f) ChangeLane(+1);
         else if (v.x < -0.5f && _prevMove.x >= -0.5f) ChangeLane(-1);
-        if (v.y > 0.5f && _prevMove.y <= 0.5f && _y <= 0f) _yVel = jumpVelocity;
+
+        if (v.y > 0.5f && _prevMove.y <= 0.5f && _y <= 0f)
+            _yVel = jumpVelocity;
+
         _prevMove = v;
     }
 
@@ -44,19 +51,37 @@ public class PlayerController : MonoBehaviour
         _laneIndex = Mathf.Clamp(_laneIndex + delta, -half, half);
     }
 
-   void Update()
-{
-    if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
-        return;
+    void Update()
+    {
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver)
+            return;
 
-    _yVel += gravity * Time.deltaTime;
-    _y += _yVel * Time.deltaTime;
-    if (_y < 0f) { _y = 0f; _yVel = 0f; }
+        _yVel += gravity * Time.deltaTime;
+        _y += _yVel * Time.deltaTime;
 
-    Vector3 pos = transform.position;
-    pos.x = Mathf.MoveTowards(pos.x, _laneIndex * laneOffset, laneSwitchSpeed * Time.deltaTime);
-    pos.y = _y;
-    pos.z = 0f;
-    transform.position = pos;
-}
+        if (_y < 0f)
+        {
+            _y = 0f;
+            _yVel = 0f;
+        }
+
+        Vector3 pos = transform.position;
+        pos.x = Mathf.MoveTowards(pos.x, _laneIndex * laneOffset, laneSwitchSpeed * Time.deltaTime);
+        pos.y = _y;
+        pos.z = 0f;
+        transform.position = pos;
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+         Debug.Log("Hit: " + other.name);
+
+        if (other.CompareTag("Obstacle"))
+        {
+            GameManager.Instance.IsGameOver = true;
+
+            if (gameOverPanel != null)
+                gameOverPanel.SetActive(true);;
+        }
+    }
 }
