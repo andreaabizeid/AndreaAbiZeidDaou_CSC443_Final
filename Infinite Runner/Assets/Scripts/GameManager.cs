@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameConfig config;
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI highScoreText;
+    [SerializeField] private GameObject pausePanel;
 
     public float ScrollSpeed { get; private set; }
     public float Distance { get; private set; }
@@ -16,10 +18,15 @@ public class GameManager : MonoBehaviour
     public bool IsGameOver = false;
 
     private int highScore;
+    private bool isPaused = false;
 
     void Awake()
     {
-        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
 
         Instance = this;
         ScrollSpeed = config.startSpeed;
@@ -29,10 +36,20 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        if (IsGameOver)
+        if (!IsGameOver &&
+            Keyboard.current != null &&
+            Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            TogglePause();
+        }
+
+        if (IsGameOver || isPaused)
             return;
 
-        ScrollSpeed = Mathf.Min(ScrollSpeed + config.speedIncreaseRate * Time.deltaTime, config.maxSpeed);
+        ScrollSpeed = Mathf.Min(
+            ScrollSpeed + config.speedIncreaseRate * Time.deltaTime,
+            config.maxSpeed);
+
         Distance += ScrollSpeed * Time.deltaTime;
 
         int currentScore = Mathf.FloorToInt(Distance / 10f);
@@ -52,6 +69,16 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void TogglePause()
+    {
+        isPaused = !isPaused;
+
+        pausePanel.SetActive(isPaused);
+
+        Time.timeScale = isPaused ? 0f : 1f;
     }
 }
