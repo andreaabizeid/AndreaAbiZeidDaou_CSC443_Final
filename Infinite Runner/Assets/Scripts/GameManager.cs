@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private GameConfig config;
     [SerializeField] private TextMeshProUGUI scoreText;
+    [SerializeField] private TextMeshProUGUI coinText;
     [SerializeField] private TextMeshProUGUI highScoreText;
     [SerializeField] private GameObject pausePanel;
 
@@ -18,6 +19,7 @@ public class GameManager : MonoBehaviour
     public bool IsGameOver = false;
 
     private int highScore;
+    private int coins = 0;
     private bool isPaused = false;
 
     void Awake()
@@ -54,12 +56,19 @@ public class GameManager : MonoBehaviour
 
         int currentScore = Mathf.FloorToInt(Distance / 10f);
         scoreText.text = "Score: " + currentScore;
+        coinText.text = "Coins: " + coins;
 
         if (currentScore > highScore)
         {
             highScore = currentScore;
             PlayerPrefs.SetInt("HighScore", highScore);
         }
+    }
+
+    public void AddCoin()
+    {
+        coins++;
+        coinText.text = "Coins: " + coins;
     }
 
     public void ShowHighScore()

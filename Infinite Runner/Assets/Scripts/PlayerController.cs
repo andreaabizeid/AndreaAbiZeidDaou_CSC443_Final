@@ -76,17 +76,24 @@ public class PlayerController : MonoBehaviour
     }
 
     private void OnTriggerEnter(Collider other)
+{
+    Debug.Log("Hit: " + other.name);
+
+    if (other.CompareTag("Coin"))
     {
-        Debug.Log("Hit: " + other.name);
-
-        if (other.CompareTag("Obstacle"))
-        {
-            GameManager.Instance.IsGameOver = true;
-
-            if (gameOverPanel != null)
-                gameOverPanel.SetActive(true);
-
-            GameManager.Instance.ShowHighScore();
-        }
+        GameManager.Instance.AddCoin();
+        Destroy(other.gameObject);
+        return;
     }
+
+    if (other.CompareTag("Obstacle"))
+    {
+        GameManager.Instance.IsGameOver = true;
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(true);
+
+        GameManager.Instance.ShowHighScore();
+    }
+}
 }
