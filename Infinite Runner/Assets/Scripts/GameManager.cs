@@ -13,6 +13,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI highScoreText;
     [SerializeField] private GameObject pausePanel;
 
+    [Header("Powerups")]
+    [SerializeField] private float doubleScoreDuration = 7f;
+
     public float ScrollSpeed { get; private set; }
     public float Distance { get; private set; }
 
@@ -21,6 +24,9 @@ public class GameManager : MonoBehaviour
     private int highScore;
     private int coins = 0;
     private bool isPaused = false;
+
+    private bool doubleScoreActive = false;
+    private float doubleScoreTimer = 0f;
 
     void Awake()
     {
@@ -52,9 +58,19 @@ public class GameManager : MonoBehaviour
             ScrollSpeed + config.speedIncreaseRate * Time.deltaTime,
             config.maxSpeed);
 
-        Distance += ScrollSpeed * Time.deltaTime;
+        if (doubleScoreActive)
+        {
+            doubleScoreTimer -= Time.deltaTime;
+
+            if (doubleScoreTimer <= 0f)
+                doubleScoreActive = false;
+        }
+
+        float scoreMultiplier = doubleScoreActive ? 2f : 1f;
+        Distance += ScrollSpeed * Time.deltaTime * scoreMultiplier;
 
         int currentScore = Mathf.FloorToInt(Distance / 10f);
+
         scoreText.text = "Score: " + currentScore;
         coinText.text = "Coins: " + coins;
 
@@ -71,6 +87,12 @@ public class GameManager : MonoBehaviour
         coinText.text = "Coins: " + coins;
     }
 
+    public void ActivateDoubleScore()
+    {
+        doubleScoreActive = true;
+        doubleScoreTimer = doubleScoreDuration;
+    }
+
     public void ShowHighScore()
     {
         highScoreText.text = "High Score: " + highScore;
@@ -85,9 +107,7 @@ public class GameManager : MonoBehaviour
     public void TogglePause()
     {
         isPaused = !isPaused;
-
         pausePanel.SetActive(isPaused);
-
         Time.timeScale = isPaused ? 0f : 1f;
     }
 }

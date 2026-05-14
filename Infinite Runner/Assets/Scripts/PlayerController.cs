@@ -85,6 +85,12 @@ public class PlayerController : MonoBehaviour
         Destroy(other.gameObject);
         return;
     }
+    if (other.CompareTag("ScoreBoost"))
+{
+    GameManager.Instance.ActivateDoubleScore();
+    Destroy(other.gameObject);
+    return;
+}
 
     if (other.CompareTag("Obstacle"))
     {
