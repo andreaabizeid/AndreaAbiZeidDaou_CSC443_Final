@@ -34,6 +34,8 @@ public class LevelGenerator : MonoBehaviour
 
     void Start()
     {
+        SpawnFirstChunk();
+
         while (_spawnZ < spawnAhead)
             SpawnNextChunk();
     }
@@ -62,14 +64,32 @@ public class LevelGenerator : MonoBehaviour
         }
     }
 
+    private void SpawnFirstChunk()
+    {
+        if (_prefabTemplates.Length == 0 || _prefabTemplates[0] == null)
+            return;
+
+        Chunk prefab = _prefabTemplates[0];
+        Chunk chunk = _pools[prefab].Get(transform);
+
+        chunk.transform.SetPositionAndRotation(
+            new Vector3(0f, 0f, chunk.Length * 0.5f),
+            Quaternion.identity);
+
+        _activeChunks.Add(chunk);
+        _instanceToPrefab[chunk] = prefab;
+
+        _spawnZ = chunk.Length;
+        _currentExit = chunk.Exit;
+    }
+
     private void SpawnNextChunk()
     {
         Chunk prefab = PickNextChunk(_currentExit);
 
         if (prefab == null)
         {
-            Debug.LogError("LevelGenerator: no chunk in the prefab list connects to the current exit state. " +
-                           "Add a chunk whose Entry includes one of the open lanes.");
+            Debug.LogError("LevelGenerator: no chunk connects to the current exit state.");
             return;
         }
 
@@ -89,7 +109,7 @@ public class LevelGenerator : MonoBehaviour
     {
         _candidateBuffer.Clear();
 
-        for (int i = 0; i < _prefabTemplates.Length; i++)
+        for (int i = 1; i < _prefabTemplates.Length; i++)
         {
             Chunk t = _prefabTemplates[i];
 

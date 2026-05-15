@@ -1506,7 +1506,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerupSpawner
   powerupPrefab: {fileID: 145029914}
-  spawnChance: 0.05
+  spawnChance: 0.1
   laneOffset: 2
   height: 1
   checkSize: {x: 1.5, y: 2, z: 1.5}
@@ -1888,7 +1888,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerupSpawner
   powerupPrefab: {fileID: 145029914}
-  spawnChance: 0.05
+  spawnChance: 0.1
   laneOffset: 2
   height: 1
   checkSize: {x: 1.5, y: 2, z: 1.5}
@@ -2274,7 +2274,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerupSpawner
   powerupPrefab: {fileID: 145029914}
-  spawnChance: 0.05
+  spawnChance: 0.1
   laneOffset: 2
   height: 1
   checkSize: {x: 1.5, y: 2, z: 1.5}
@@ -3520,7 +3520,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerupSpawner
   powerupPrefab: {fileID: 145029914}
-  spawnChance: 0.05
+  spawnChance: 0.1
   laneOffset: 2
   height: 1
   checkSize: {x: 1.5, y: 2, z: 1.5}
