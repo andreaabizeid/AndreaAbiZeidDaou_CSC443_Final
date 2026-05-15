@@ -69,7 +69,7 @@ public class GameManager : MonoBehaviour
         float scoreMultiplier = doubleScoreActive ? 2f : 1f;
         Distance += ScrollSpeed * Time.deltaTime * scoreMultiplier;
 
-        int currentScore = Mathf.FloorToInt(Distance / 10f);
+        int currentScore = Mathf.FloorToInt(Distance / 5f);
 
         scoreText.text = "Score: " + currentScore;
         coinText.text = "Coins: " + coins;

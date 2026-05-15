@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1723443905544339492}
   - component: {fileID: 1556986383670522796}
+  - component: {fileID: 899779602834650228}
   m_Layer: 0
   m_Name: Chunk
   m_TagString: Untagged
@@ -50,6 +51,26 @@ MonoBehaviour:
   length: 10
   entry: -1
   exit: -1
+--- !u!114 &899779602834650228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8712000992499624680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5bf16fe8df1b11469cc3a439b8f4a08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinLineSpawner
+  coinPrefab: {fileID: 0}
+  minCoins: 4
+  maxCoins: 8
+  spawnChance: 0.8
+  laneOffset: 2
+  coinHeight: 1.2
+  spacing: 1.4
+  frontBackMargin: 2
 --- !u!1001 &2667758592246631880
 PrefabInstance:
   m_ObjectHideFlags: 0
