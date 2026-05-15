@@ -181,7 +181,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a24d1f3c0bf5654995efb469ff4df0d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.467
+      value: -12.57
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9a24d1f3c0bf5654995efb469ff4df0d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -221,7 +221,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 9a24d1f3c0bf5654995efb469ff4df0d, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 9a24d1f3c0bf5654995efb469ff4df0d, type: 3}
       propertyPath: m_TagString
@@ -771,6 +771,23 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8712000992499624680, guid: 2209fd66c6b2a47fa9d17f2c466e3919, type: 3}
   m_PrefabInstance: {fileID: 27577786571023364}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &402988498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 402988494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6afbc7b1797e54f817ea58dabe84a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerupSpawner
+  powerupPrefab: {fileID: 145029914}
+  spawnChance: 0.15
+  laneOffset: 2
+  height: 1
+  checkSize: {x: 1.5, y: 2, z: 1.5}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1203,6 +1220,23 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6230059130620351680, guid: 1061128312916450eb2d3aa8afb40be9, type: 3}
   m_PrefabInstance: {fileID: 2502602727119859059}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &606151485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 606151481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6afbc7b1797e54f817ea58dabe84a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerupSpawner
+  powerupPrefab: {fileID: 145029914}
+  spawnChance: 0.05
+  laneOffset: 2
+  height: 1
+  checkSize: {x: 1.5, y: 2, z: 1.5}
 --- !u!1001 &697971237
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1564,6 +1598,23 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6230059130620351680, guid: 72d5ed870fd9043ad9d413124fe447f7, type: 3}
   m_PrefabInstance: {fileID: 6383060185856122131}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &982755667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 982755663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6afbc7b1797e54f817ea58dabe84a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerupSpawner
+  powerupPrefab: {fileID: 145029914}
+  spawnChance: 0.05
+  laneOffset: 2
+  height: 1
+  checkSize: {x: 1.5, y: 2, z: 1.5}
 --- !u!1 &1040051713
 GameObject:
   m_ObjectHideFlags: 0
@@ -1800,6 +1851,23 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6230059130620351680, guid: 517932deb26594102a6561c2e7d1847b, type: 3}
   m_PrefabInstance: {fileID: 1432255425}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1090327697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1090327693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6afbc7b1797e54f817ea58dabe84a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerupSpawner
+  powerupPrefab: {fileID: 145029914}
+  spawnChance: 0.05
+  laneOffset: 2
+  height: 1
+  checkSize: {x: 1.5, y: 2, z: 1.5}
 --- !u!1001 &1145438036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2335,7 +2403,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6230059130620351680, guid: 517932deb26594102a6561c2e7d1847b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1090327697}
   m_SourcePrefab: {fileID: 100100000, guid: 517932deb26594102a6561c2e7d1847b, type: 3}
 --- !u!1 &1622569925
 GameObject:
@@ -2892,6 +2963,23 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6230059130620351680, guid: 5d1896fd335bb4d4e8c61dc976a85a68, type: 3}
   m_PrefabInstance: {fileID: 1527225048443368935}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1984291236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1984291232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6afbc7b1797e54f817ea58dabe84a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerupSpawner
+  powerupPrefab: {fileID: 145029914}
+  spawnChance: 0.05
+  laneOffset: 2
+  height: 1
+  checkSize: {x: 1.5, y: 2, z: 1.5}
 --- !u!1001 &1999576859
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3532,7 +3620,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8712000992499624680, guid: 2209fd66c6b2a47fa9d17f2c466e3919, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 402988498}
   m_SourcePrefab: {fileID: 100100000, guid: 2209fd66c6b2a47fa9d17f2c466e3919, type: 3}
 --- !u!1001 &1527225048443368935
 PrefabInstance:
@@ -3609,7 +3700,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6230059130620351680, guid: 5d1896fd335bb4d4e8c61dc976a85a68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1984291236}
   m_SourcePrefab: {fileID: 100100000, guid: 5d1896fd335bb4d4e8c61dc976a85a68, type: 3}
 --- !u!1001 &2502602727119859059
 PrefabInstance:
@@ -3686,7 +3780,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6230059130620351680, guid: 1061128312916450eb2d3aa8afb40be9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 606151485}
   m_SourcePrefab: {fileID: 100100000, guid: 1061128312916450eb2d3aa8afb40be9, type: 3}
 --- !u!1001 &5456642353072778212
 PrefabInstance:
@@ -3824,7 +3921,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6230059130620351680, guid: 72d5ed870fd9043ad9d413124fe447f7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 982755667}
   m_SourcePrefab: {fileID: 100100000, guid: 72d5ed870fd9043ad9d413124fe447f7, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
