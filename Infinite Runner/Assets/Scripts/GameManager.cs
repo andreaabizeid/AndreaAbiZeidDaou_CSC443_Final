@@ -42,6 +42,12 @@ public class GameManager : MonoBehaviour
         highScore = PlayerPrefs.GetInt("HighScore", 0);
     }
 
+    void Start()
+    {
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayGameplayMusic();
+    }
+
     void Update()
     {
         if (!IsGameOver &&
@@ -85,12 +91,29 @@ public class GameManager : MonoBehaviour
     {
         coins++;
         coinText.text = "Coins: " + coins;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayCoinPickup();
     }
 
     public void ActivateDoubleScore()
     {
         doubleScoreActive = true;
         doubleScoreTimer = doubleScoreDuration;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayDoubleScorePickup();
+    }
+
+    public void GameOver()
+    {
+        if (IsGameOver)
+            return;
+
+        IsGameOver = true;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayDeath();
     }
 
     public void ShowHighScore()
@@ -100,18 +123,27 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayButtonClick();
+
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void GoToMainMenu()
-{
-    Time.timeScale = 1f;
-    SceneManager.LoadScene("MainMenu");
-}
+    {
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayButtonClick();
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
+    }
 
     public void TogglePause()
     {
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayButtonClick();
+
         isPaused = !isPaused;
         pausePanel.SetActive(isPaused);
         Time.timeScale = isPaused ? 0f : 1f;
